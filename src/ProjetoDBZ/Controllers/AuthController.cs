@@ -28,8 +28,14 @@ namespace ProjetoDBZ.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginRequestDto request)
         {
+            if (!ModelState.IsValid)
+            {
+                var errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).ToList();
+                return BadRequest(new { message = "Erro de validação.", errors });
+            }
+
             return await _userService.Login(request);
         }
-        
+
     }
 }
